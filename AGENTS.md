@@ -1,0 +1,57 @@
+# Good Hands Website — Project Instructions
+
+## Project overview
+
+- Good Hands is a static, five-page website for an independent home repair and handyman business. Branding and business details are placeholders until confirmed by the owner.
+- Pages: `index.html` (Home), `about.html`, `reviews.html`, `services.html`, and `contact.html`.
+- The site intentionally uses vanilla HTML, CSS, and JavaScript. Keep it lightweight; do not add frameworks, packages, build tooling, or other dependencies without asking first.
+- Shared styles live in `assets/css/style.css`; shared behavior lives in `assets/js/main.js`. There are currently no local image assets: photographs and web fonts are loaded from external Unsplash and Google Fonts URLs.
+
+## Design direction
+
+Preserve the existing **Modern Independent Craftsman** identity: warm, welcoming, premium but approachable, with a forest-green and linen foundation, clay accents, heritage-inspired serif headings, and uncluttered layouts. Keep the existing visual language and heading hierarchy unless a focused, clearly justified improvement calls for a change. Avoid generic blue palettes, gratuitous gradients, and cookie-cutter layouts. Favor natural imagery, strong hierarchy, generous whitespace, and responsive, accessible execution.
+
+### Existing CSS tokens (`:root` in `assets/css/style.css`)
+
+| Token | Value | Current role |
+| --- | --- | --- |
+| `--forest` | `#293b31` | Primary dark green |
+| `--forest-deep` | `#202f27` | Deeper green for announcement/footer |
+| `--linen` | `#f5f0e6` | Warm tinted surfaces |
+| `--paper` | `#fbf9f4` | Main page background/cards |
+| `--clay` | `#c36d49` | Main warm accent |
+| `--clay-dark` | `#a95535` | Darker accent/hover |
+| `--marigold` | `#e7ad35` | Golden highlight |
+| `--sage` | `#858c72` | Muted green accent (defined; currently little/no use) |
+| `--ink` | `#28312b` | Main text |
+| `--muted` | `#73786f` | Secondary text |
+| `--line` | `#ded8cc` | Borders and dividers |
+| `--font-heading` | `"Lora", Georgia, serif` | Display and section headings |
+| `--font-body` | `"Manrope", Arial, sans-serif` | Body and interface text |
+| `--container` | `1160px` | Maximum content width |
+| `--shadow` | `0 22px 60px rgba(35, 45, 37, .12)` | Elevated image/card shadow |
+
+The stylesheet does not define a spacing scale. Current layout uses direct values and `clamp()`: desktop `.section` vertical padding is `112px`, mobile is `76px`; `.container` is max `1160px` with `56px` total side allowance, reduced to `38px` on mobile. Preserve these patterns and centralize new repeated values when useful instead of inventing a conflicting token system.
+
+### Existing type sizing and hierarchy
+
+- Body default is `15px` with `1.75` line-height. Many component descriptions are currently smaller (`8–14px`); do not copy those small sizes for new main copy. Prefer approximately `17px` body text, `15–17px` secondary descriptions, `15–16px` navigation, and `12–14px` small labels, while preserving compact existing branding details where appropriate.
+- Page and hero `h1` use Lora with responsive `clamp()` sizing (roughly `48–82px`); section `h2` commonly range around `37–55px`; component `h3` sizes are typically `20–25px`.
+- Keep semantic heading order and readable line lengths on desktop and mobile.
+
+## Engineering and collaboration
+
+- Inspect the relevant page, shared CSS, and JavaScript before changing behavior or presentation. Prefer small, focused, reviewable edits and reuse shared patterns.
+- Use semantic HTML, accessible names, keyboard-operable controls, visible focus treatment, appropriate contrast, and reduced-motion support. Maintain responsive behavior at the existing `900px` and `700px` breakpoints unless evidence supports a targeted adjustment.
+- Keep JavaScript modular and easy to follow. Avoid duplicated functionality and styles.
+- Optimize images and page performance. If replacing remote media, use appropriately optimized, licensed assets; do not add dependencies without approval.
+- Never present placeholder business details, service claims, or testimonials as verified facts. Confirm owner-supplied details before treating them as real.
+- Explain the approach before substantial changes. Do not make broad redesigns for a targeted request. Run relevant checks after implementation when requested or appropriate, and report results and limitations.
+
+## Existing project notes
+
+- `README.md` documents the five pages, placeholder business information, the illustrative services list, the unconnected email-based contact form, and externally hosted fonts/images.
+- Reviews page content is explicitly placeholder copy, and the home page review block is also a placeholder.
+- Contact details use `(206) 555-0184` and `hello@goodhands.example`; the form opens a `mailto:` to that placeholder address rather than submitting to a service.
+- Service examples require owner review for actual capabilities, licensing, insurance, and service area.
+- The secondary pages are each compressed into a single HTML line, unlike the formatted `index.html`, which makes edits and review harder.
