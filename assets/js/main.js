@@ -40,7 +40,7 @@
       );
       const status = document.querySelector("#form-status");
       status.textContent = "Your email app will open with your message. This demo uses email rather than a connected form service.";
-      window.location.href = `mailto:hello@goodhands.example?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:peterprohandyman@gmail.com?subject=${subject}&body=${body}`;
     });
   }
 })();
