@@ -51,7 +51,7 @@ The stylesheet does not define a spacing scale. Current layout uses direct value
 ## Existing project notes
 
 - `README.md` documents the five pages, placeholder business information, the illustrative services list, the unconnected email-based contact form, and externally hosted fonts/images.
-- Reviews page content is explicitly placeholder copy, and the home page review block is also a placeholder.
-- Contact details use `(206) 555-0184` and `hello@goodhands.example`; the form opens a `mailto:` to that placeholder address rather than submitting to a service.
+- The site shows a Taskrabbit track record of 150+ completed jobs and 60+ five-star reviews, with a direct profile link. Do not invent or reproduce customer review quotes. The home page also links to this profile.
+- Contact email is `peterprohandyman@gmail.com`; the contact form opens a `mailto:` to that address rather than submitting to a service. The displayed phone number `(206) 555-0184` is still a placeholder.
 - Service examples require owner review for actual capabilities, licensing, insurance, and service area.
 - The secondary pages are each compressed into a single HTML line, unlike the formatted `index.html`, which makes edits and review harder.
