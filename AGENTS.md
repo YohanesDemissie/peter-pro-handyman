@@ -2,10 +2,10 @@
 
 ## Project overview
 
-- Good Hands is a static, five-page website for an independent home repair and handyman business. Branding and business details are placeholders until confirmed by the owner.
+- Good Hands is a five-page public website for Peter Pro Handyman, plus a private Firebase content editor at `/signin`. The admin editor at `/signin` manages reviews and services; the current About story is seeded to Firestore on first sign-in.
 - Pages: `index.html` (Home), `about.html`, `reviews.html`, `services.html`, and `contact.html`.
-- The site intentionally uses vanilla HTML, CSS, and JavaScript. Keep it lightweight; do not add frameworks, packages, build tooling, or other dependencies without asking first.
-- Shared styles live in `assets/css/style.css`; shared behavior lives in `assets/js/main.js`. There are currently no local image assets: photographs and web fonts are loaded from external Unsplash and Google Fonts URLs.
+- The site uses vanilla HTML, CSS, and JavaScript. Firebase modular SDK modules load from Google’s CDN; keep the project free of build tooling and added packages unless requested.
+- Shared styles live in `assets/css/style.css`; shared behavior lives in `assets/js/main.js`. Firebase setup is in `assets/js/firebase-config.js`, `assets/js/firebase-client.js`, and `assets/js/content.js`. Owner-supplied site photos are stored in `assets/images/`; fonts load from Google Fonts.
 
 ## Design direction
 
@@ -52,6 +52,6 @@ The stylesheet does not define a spacing scale. Current layout uses direct value
 
 - `README.md` documents the five pages, placeholder business information, the illustrative services list, the unconnected email-based contact form, and externally hosted fonts/images.
 - The site shows a Taskrabbit track record of 150+ completed jobs and 60+ five-star reviews, with a direct profile link. Do not invent or reproduce customer review quotes. The home page also links to this profile.
-- Contact email is `peterprohandyman@gmail.com`; the contact form opens a `mailto:` to that address rather than submitting to a service. The displayed phone number `(206) 555-0184` is still a placeholder.
+- Contact email is `peterprohandyman@gmail.com`; the contact form opens a `mailto:` to that address rather than submitting to a service. The displayed phone number `(206) 555-0184` is still a placeholder. Firebase client config is populated from the root `.env`. Firestore rules have been deployed; deploy `storage.rules` after the Storage bucket is created and before enabling photo uploads.
 - Service examples require owner review for actual capabilities, licensing, insurance, and service area.
-- The secondary pages are each compressed into a single HTML line, unlike the formatted `index.html`, which makes edits and review harder.
+- `firebase.json` maps `/signin` to `admin.html`. The admin page uses verified email/password sign-in and exposes Edit Services and Edit Reviews links only to the owner email; Firestore and Storage rules must remain the authority for write access. Cloud Storage requires the Firebase Blaze pay-as-you-go plan.
