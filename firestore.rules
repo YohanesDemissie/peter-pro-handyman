@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isPeter() {
+      return request.auth != null
+        && request.auth.token.email == 'peterprohandyman@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    function validPageContent() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'title', 'description', 'bullets', 'imagePath', 'imageAlt',
+          'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'title', 'description', 'bullets', 'imagePath', 'imageAlt',
+          'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 120
+        && data.description is string && data.description.size() <= 5000
+        && data.bullets is list && data.bullets.size() <= 12
+        && data.imagePath is string && data.imagePath.size() <= 500
+        && data.imageAlt is string && data.imageAlt.size() <= 180
+        && data.sortOrder is int && data.sortOrder >= 0
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validReview() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'reviewer', 'project', 'quote', 'rating', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'reviewer', 'project', 'quote', 'rating', 'createdAt', 'updatedAt'
+        ])
+        && data.reviewer is string && data.reviewer.size() > 0 && data.reviewer.size() <= 100
+        && data.project is string && data.project.size() <= 120
+        && data.quote is string && data.quote.size() > 0 && data.quote.size() <= 2500
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    match /about/{itemId} {
+      allow read: if true;
+      allow create, update: if isPeter() && validPageContent();
+      allow delete: if isPeter();
+    }
+
+    match /services/{itemId} {
+      allow read: if true;
+      allow create, update: if isPeter() && validPageContent();
+      allow delete: if isPeter();
+    }
+
+    match /reviews/{itemId} {
+      allow read: if true;
+      allow create, update: if isPeter() && validReview();
+      allow delete: if isPeter();
+    }
+
+    match /settings/publicContent {
+      allow read: if true;
+      allow create, update: if isPeter()
+        && request.resource.data.keys().hasOnly(['initialized', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['initialized', 'updatedAt'])
+        && request.resource.data.initialized == true
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+
+    match /settings/seed-v1 {
+      allow get: if isPeter();
+      allow list: if false;
+      allow create: if isPeter()
+        && request.resource.data.keys().hasOnly(['completedAt'])
+        && request.resource.data.completedAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
