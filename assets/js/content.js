@@ -64,44 +64,6 @@ async function renderServices() {
   }
 }
 
-async function renderAbout() {
-  const section = document.querySelector("#about-content-section");
-  const list = document.querySelector("#about-content-list");
-  if (!section || !list) return;
-  const snapshot = await getDocs(collection(db, "about"));
-  const records = sortByOrder(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
-  document.querySelector("[data-about-fallback]")?.remove();
-  section.hidden = false;
-  list.replaceChildren();
-  if (!records.length) {
-    list.append(make("p", "content-empty", "About information is being updated. Please check back soon."));
-    return;
-  }
-
-  for (const record of records) {
-    const entry = make("article", "about-entry");
-    const copy = make("div", "about-entry__copy");
-    copy.append(make("h2", "", record.title));
-    (record.description || "").split(/\n\s*\n/).filter(Boolean).forEach((paragraph) => {
-      copy.append(make("p", "", paragraph));
-    });
-    addBullets(copy, record.bullets);
-    entry.append(copy);
-    if (record.imagePath) {
-      try {
-        const image = make("img");
-        image.src = await imageSource(record.imagePath);
-        image.alt = record.imageAlt || "";
-        image.loading = "lazy";
-        const media = make("div", "about-entry__media");
-        media.append(image);
-        entry.append(media);
-      } catch { /* Keep the About copy visible if an image cannot be loaded. */ }
-    }
-    list.append(entry);
-  }
-}
-
 async function renderReviews() {
   const list = document.querySelector("#public-reviews");
   if (!list) return;
@@ -129,7 +91,7 @@ async function start() {
   try {
     const contentState = await getDoc(doc(db, "settings", "publicContent"));
     if (contentState.exists() && contentState.data().initialized === true) {
-      await Promise.all([renderAbout(), renderServices()]);
+      await renderServices();
     }
     await renderReviews();
   } catch (error) {

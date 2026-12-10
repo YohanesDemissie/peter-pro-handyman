@@ -24,15 +24,6 @@ const starterServices = [
   { id: "project-coordination", title: "Project planning & coordination", description: "Support for renovation scopes, maintenance plans, and projects that need trusted trade partners.", bullets: ["Professional evaluation of repair needs", "Maintenance planning and preventative checks", "Coordination with trusted pros for heavy or structural work", "Follow-through to bring the project to completion"] }
 ];
 
-const starterAbout = {
-  id: "peter-profile",
-  title: "Care isn't an extra. It's the whole point.",
-  description: "With over a decade of hands-on repair experience, I help homeowners and renters across San Diego take on repairs, maintenance, and residential remodeling.\n\nAs an Eagle Scout and self-employed contractor, I have a strong foundation in trade work, mechanical repair, and construction. I bring practical know-how, structural framing insight shared with family in the trade, and meticulous attention to detail to each project—from custom installations and finish carpentry to urgent home repairs. I treat every property with the same care and respect as my own, with clear communication, transparent pricing, and work made to last.",
-  bullets: [],
-  imagePath: "assets/images/peter-plumbing.jpg",
-  imageAlt: "Peter working on plumbing under a kitchen sink"
-};
-
 function setStatus(element, message, isError = false) {
   element.textContent = message;
   element.classList.toggle("is-error", isError);
@@ -58,36 +49,14 @@ function reviewSort(records) {
   return records.sort((a, b) => (b.updatedAt?.seconds ?? 0) - (a.updatedAt?.seconds ?? 0));
 }
 
-async function migrateStarterAboutImage() {
-  const aboutRef = doc(db, "about", starterAbout.id);
-  const snapshot = await getDoc(aboutRef);
-  if (!snapshot.exists()) return;
-
-  const data = snapshot.data();
-  if (data.imagePath === starterAbout.imagePath && data.imageAlt === starterAbout.imageAlt) return;
-
-  await updateDoc(aboutRef, {
-    imagePath: starterAbout.imagePath,
-    imageAlt: starterAbout.imageAlt,
-    updatedAt: serverTimestamp()
-  });
-}
-
 async function seedInitialContent() {
   const seedRef = doc(db, "settings", "seed-v1");
   if ((await getDoc(seedRef)).exists()) return;
 
-  const [aboutSnapshot, servicesSnapshot] = await Promise.all([
-    getDocs(collection(db, "about")),
-    getDocs(collection(db, "services"))
-  ]);
+  const servicesSnapshot = await getDocs(collection(db, "services"));
   const batch = writeBatch(db);
   const now = serverTimestamp();
 
-  if (aboutSnapshot.empty) {
-    const { id, ...data } = starterAbout;
-    batch.set(doc(db, "about", id), { ...data, sortOrder: 0, createdAt: now, updatedAt: now });
-  }
   if (servicesSnapshot.empty) {
     starterServices.forEach((service, index) => {
       const { id, ...data } = service;
@@ -486,7 +455,6 @@ if (!FIREBASE_CONFIGURED) {
     setStatus(dashboardStatus, "Loading your content…");
     try {
       await seedInitialContent();
-      await migrateStarterAboutImage();
       await refreshAll();
       setStatus(dashboardStatus, "Your content is up to date.");
     } catch (error) {

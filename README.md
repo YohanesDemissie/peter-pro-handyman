@@ -31,7 +31,7 @@ The site uses locally stored owner-supplied photos and Google Fonts.
 
 ## Firebase content editor setup
 
-The private content manager is served at `/signin` by Firebase Hosting. It manages customer reviews and Services entries. On the first authorized sign-in, it seeds the existing About story and Services list into Firestore. The website reads those records from Firestore; uploaded photos are stored in Cloud Storage. Firestore rules are deployed; local Storage rules are configured to allow public image reads and restrict writes to the verified email/password account `peterprohandyman@gmail.com`. Deploy the Storage rules after initializing the default bucket. The editor URL is not the security boundary; Firebase rules enforce access.
+The private content manager is served at `/signin` by Firebase Hosting. It manages customer reviews and Services entries. On the first authorized sign-in, it seeds the Services list into Firestore. The Services and Reviews pages read editable records from Firestore; the About page remains static HTML. Uploaded service photos are stored in Cloud Storage. Firestore rules are deployed; local Storage rules are configured to allow public image reads and restrict writes to the verified email/password account `peterprohandyman@gmail.com`. Deploy the Storage rules after initializing the default bucket. The editor URL is not the security boundary; Firebase rules enforce access.
 
 Before the editor can sign in or upload photos:
 
@@ -41,4 +41,4 @@ Before the editor can sign in or upload photos:
 4. Deploy the included Firestore and Storage rules: `firebase deploy --only firestore:rules,storage`.
 5. Select the Firebase project with the Firebase CLI, then deploy Hosting: `firebase deploy --only hosting`. The Hosting rewrite maps `/signin` to the private editor page. If this site stays on a different hosting provider, configure an equivalent rewrite there.
 
-On Peter's first authorized sign-in, the editor imports the current About story and Services list once. The editor then provides Edit Services and Edit Reviews links; About content continues to display from the seeded Firestore record. Review text is not seeded.
+On Peter's first authorized sign-in, the editor imports the Services list once. The editor then provides Edit Services and Edit Reviews links. About content remains in about.html and is not read from Firestore. Review text is not seeded.
