@@ -64,7 +64,7 @@ async function migrateStarterAboutImage() {
   if (!snapshot.exists()) return;
 
   const data = snapshot.data();
-  if (data.imagePath !== "assets/images/peter-hiking.JPG") return;
+  if (data.imagePath === starterAbout.imagePath && data.imageAlt === starterAbout.imageAlt) return;
 
   await updateDoc(aboutRef, {
     imagePath: starterAbout.imagePath,
