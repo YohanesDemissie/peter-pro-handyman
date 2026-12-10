@@ -29,8 +29,8 @@ const starterAbout = {
   title: "Care isn't an extra. It's the whole point.",
   description: "With over a decade of hands-on repair experience, I help homeowners and renters across San Diego take on repairs, maintenance, and residential remodeling.\n\nAs an Eagle Scout and self-employed contractor, I have a strong foundation in trade work, mechanical repair, and construction. I bring practical know-how, structural framing insight shared with family in the trade, and meticulous attention to detail to each project—from custom installations and finish carpentry to urgent home repairs. I treat every property with the same care and respect as my own, with clear communication, transparent pricing, and work made to last.",
   bullets: [],
-  imagePath: "assets/images/peter-hiking.JPG",
-  imageAlt: "Peter hiking in the mountains above the clouds"
+  imagePath: "assets/images/peter-plumbing.jpg",
+  imageAlt: "Peter working on plumbing under a kitchen sink"
 };
 
 function setStatus(element, message, isError = false) {
@@ -56,6 +56,21 @@ function pageSort(records) {
 
 function reviewSort(records) {
   return records.sort((a, b) => (b.updatedAt?.seconds ?? 0) - (a.updatedAt?.seconds ?? 0));
+}
+
+async function migrateStarterAboutImage() {
+  const aboutRef = doc(db, "about", starterAbout.id);
+  const snapshot = await getDoc(aboutRef);
+  if (!snapshot.exists()) return;
+
+  const data = snapshot.data();
+  if (data.imagePath !== "assets/images/peter-hiking.JPG") return;
+
+  await updateDoc(aboutRef, {
+    imagePath: starterAbout.imagePath,
+    imageAlt: starterAbout.imageAlt,
+    updatedAt: serverTimestamp()
+  });
 }
 
 async function seedInitialContent() {
@@ -471,6 +486,7 @@ if (!FIREBASE_CONFIGURED) {
     setStatus(dashboardStatus, "Loading your content…");
     try {
       await seedInitialContent();
+      await migrateStarterAboutImage();
       await refreshAll();
       setStatus(dashboardStatus, "Your content is up to date.");
     } catch (error) {
