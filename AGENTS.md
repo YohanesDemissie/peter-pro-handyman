@@ -2,7 +2,7 @@
 
 ## Project overview
 
-- Good Hands is a five-page public website for Peter Pro Handyman, plus a private Firebase content editor at `/signin`. The admin editor at `/signin` manages reviews and services; the current About story is seeded to Firestore on first sign-in.
+- Good Hands is a five-page public website for Peter Pro Handyman, plus a private Firebase content editor at `/signin`. The admin editor at `/signin` manages reviews and services; About content is static HTML; only Services and Reviews are managed through Firestore.
 - Pages: `index.html` (Home), `about.html`, `reviews.html`, `services.html`, and `contact.html`.
 - The site uses vanilla HTML, CSS, and JavaScript. Firebase modular SDK modules load from Google’s CDN; keep the project free of build tooling and added packages unless requested.
 - Shared styles live in `assets/css/style.css`; shared behavior lives in `assets/js/main.js`. Firebase setup is in `assets/js/firebase-config.js`, `assets/js/firebase-client.js`, and `assets/js/content.js`. Owner-supplied site photos are stored in `assets/images/`; fonts load from Google Fonts.
