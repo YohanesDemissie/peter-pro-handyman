@@ -207,7 +207,6 @@ a.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 .contact-method a, .contact-method p { display: block; margin: 5px 0 0; color: var(--forest); font-size: 16px; font-weight: 700; line-height: 1.5; }
 .contact-form { padding: 38px; background: var(--linen); }
 .contact-form h3 { margin: 0; color: var(--forest); font-family: var(--font-heading); font-size: 25px; }
-.contact-form > p { margin: 6px 0 24px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .contact-form label { display: block; margin: 15px 0 6px; color: var(--forest); font-size: 14px; font-weight: 800; }
 .contact-form label span { color: var(--muted); font-weight: 500; }
 .contact-form input, .contact-form textarea { width: 100%; padding: 12px 13px; border: 1px solid #d8d1c4; border-radius: 2px; outline: none; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; }
