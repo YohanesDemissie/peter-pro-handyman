@@ -56,7 +56,12 @@ button, input, textarea { font: inherit; }
 .menu-toggle { display: none; }
 .hero { position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden; background: var(--forest); color: var(--linen); }
 .hero__image, .hero__shade { position: absolute; inset: 0; }
-.hero__image { background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90"); background-size: cover; background-position: center 55%; transform: scale(1.015); }
+/* Previous hero photos:
+   - Local photo: ../images/peter-hero.jpg
+   - Earlier local photo: ../images/peter-shaking-hands.jpg
+   - Original photo: https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90
+*/
+.hero__image { background-image: url("../images/peter-hero-2.jpg"); background-size: cover; background-position: center 55%; transform: scale(1.015); }
 .hero__shade { background: linear-gradient(90deg, rgba(24,39,30,.91) 0%, rgba(24,39,30,.77) 43%, rgba(24,39,30,.18) 100%), linear-gradient(0deg, rgba(24,39,30,.2), transparent 35%); }
 .hero__content { position: relative; z-index: 2; padding-block: 100px 112px; }
 .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 21px; color: var(--clay-dark); font-size: 12px; font-weight: 800; letter-spacing: .14em; line-height: 1.5; }
@@ -125,7 +130,11 @@ a.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 .service-card__link b { font-size: 14px; }
 .section-bottom { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 35px; color: var(--muted); font-size: 14px; }
 .feature-band { display: grid; grid-template-columns: 1fr 1fr; min-height: 490px; background: var(--forest); color: var(--linen); }
-.feature-band__photo { background: url("https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1300&q=85") center/cover; min-height: 420px; }
+/* Previous feature images:
+   - Local photo: ../images/peter-fixing-car.JPG
+   - Original photo: https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1300&q=85
+*/
+.feature-band__photo { background: url("../images/peter-fixing-fan.jpg") center/cover; min-height: 420px; }
 .feature-band__content { align-self: center; max-width: 580px; padding: 75px clamp(40px, 7vw, 100px); }
 .feature-band h2 { color: var(--linen); font-size: clamp(38px, 4vw, 52px); }
 .feature-band h2 em, .cta-inner h2 em, .values-section h2 em { color: var(--marigold); }
@@ -154,6 +163,7 @@ a.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
 .footer-links a, .footer-contact a, .footer-contact span { color: rgba(245,240,230,.72); font-size: 14px; line-height: 1.5; transition: color .2s ease; }
 .footer-links a:hover, .footer-contact a:hover { color: var(--marigold); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-block: 18px; border-top: 1px solid rgba(245,240,230,.14); color: rgba(245,240,230,.48); font-size: 12px; line-height: 1.5; }
+.footer-disclosure { flex-basis: 100%; margin: 0; color: rgba(245,240,230,.58); font-size: 11px; line-height: 1.55; text-align: center; }
 .page-hero { padding: 100px 0 95px; background: var(--linen); }
 .page-hero h1 { color: var(--forest); font-size: clamp(48px, 6vw, 74px); }
 .page-hero h1 em { color: var(--clay); }
