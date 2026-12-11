@@ -6,6 +6,5 @@ export const firebaseConfig = {
   "projectId": "peter-pro-handyman",
   "storageBucket": "peter-pro-handyman.firebasestorage.app",
   "messagingSenderId": "513097958831",
-  "appId": "1:513097958831:web:a55adc8594169dd4519b5a",
-  "measurementId": "1:513097958831:web:a55adc8594169dd4519b5a"
+  "appId": "1:513097958831:web:a55adc8594169dd4519b5a"
 };

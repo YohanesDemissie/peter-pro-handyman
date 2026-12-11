@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="I’m Peter Erbes, a Southern California native providing home maintenance, repairs, and remodeling across North County and coastal San Diego."
+      content="Hear from customers about their experience with Good Hands Home & Repair Co."
     />
-    <title>About | Good Hands Home & Repair Co.</title>
+    <title>Reviews | Good Hands Home & Repair Co.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,7 +15,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/reviews.css" />
     <script src="assets/js/main.js" defer></script>
+    <script type="module" src="assets/js/content.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -42,11 +44,11 @@
           <span></span><span></span>
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a><a class="is-active" href="about.html">About</a
-          ><a href="services.html">Services</a><a href="reviews.html">Reviews</a
+          <a href="index.html">Home</a><a href="about.html">About</a
+          ><a href="services.html">Services</a><a class="is-active" aria-current="page" href="reviews.html">Reviews</a
           ><a href="contact.html">Contact</a
           ><a class="button button--small button--nav" href="contact.html"
-            >Request a service <span>↗</span></a
+            >Request a service <span aria-hidden="true">↗</span></a
           >
         </nav>
       </div>
@@ -54,81 +56,53 @@
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow"><span></span> MEET PETER ERBES</p>
-          <h1>Local roots.<br /><em>Skilled hands.</em></h1>
+          <p class="eyebrow"><span></span> WORD OF MOUTH MATTERS</p>
+          <h1>Good work.<br /><em>Good words.</em></h1>
           <p>
-            Born and raised in Southern California, I bring a lifelong dedication to hands-on
-            problem-solving and careful work in every home.
+            More than 150 completed jobs on Taskrabbit, and every one of my 60+ reviews there is
+            five stars.
           </p>
         </div>
       </section>
       <section class="section">
-        <div class="container intro-grid">
-          <div class="intro-copy">
-            <p class="eyebrow"><span></span> WHY I DO WHAT I DO</p>
-            <h2>Care isn't an extra.<br /><em>It's the whole point.</em></h2>
-            <p class="lead">
-              With over a decade of hands-on repair experience, I help homeowners and renters across
-              San Diego take on repairs, maintenance, and residential remodeling.
+        <div class="container">
+          <div class="taskrabbit-proof">
+            <p class="eyebrow"><span></span> MY TASKRABBIT TRACK RECORD</p>
+            <h2>Experience you can see.<br /><em>Work customers rate five stars.</em></h2>
+            <div class="taskrabbit-proof__stats">
+              <article><strong>150+</strong><span>completed jobs</span></article>
+              <article><strong>60+</strong><span>reviews, all five-star</span></article>
+            </div>
+            <p class="taskrabbit-proof__note">
+              These counts are from my Taskrabbit profile. Every one of the 60+ reviews submitted
+              there is five stars. Visit my profile to read the reviews.
             </p>
-            <p>
-              As an Eagle Scout and self-employed contractor, I have a strong foundation in trade
-              work, mechanical repair, and construction. I bring practical know-how, structural
-              framing insight shared with family in the trade, and meticulous attention to detail to
-              each project—from custom installations and finish carpentry to urgent home repairs. I
-              treat every property with the same care and respect as my own, with clear
-              communication, transparent pricing, and work made to last.
-            </p>
-          </div>
-          <div class="intro-visual">
-            <!-- Previous image: assets/images/peter-workshop.JPG; earlier option: assets/images/peter-fishing.jpg -->
-            <img
-              src="assets/images/peter-plumbing.jpg"
-              alt="Peter working on plumbing under a kitchen sink"
-              loading="lazy"
-            /><span class="image-caption">Thoughtful repairs, right at home.</span>
+            <a
+              class="button button--accent button--large"
+              href="https://www.taskrabbit.com/profile/peter-e--19?invitation_source=url"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View my Taskrabbit profile <span aria-hidden="true">↗</span></a
+            >
           </div>
         </div>
       </section>
-      <section class="values-section">
+      <section class="section site-reviews" id="site-reviews" aria-label="Customer reviews" hidden>
         <div class="container">
-          <p class="eyebrow eyebrow--light"><span></span> WHAT YOU CAN EXPECT</p>
-          <h2>The way I'd want<br /><em>someone to work in my home.</em></h2>
-          <div class="value-grid">
-            <article>
-              <b>01</b>
-              <h3>Root-cause thinking</h3>
-              <p>I work to understand what is causing the problem before recommending a fix.</p>
-            </article>
-            <article>
-              <b>02</b>
-              <h3>Respect for your home</h3>
-              <p>
-                Careful workmanship includes keeping the work area clean and treating your property
-                thoughtfully.
-              </p>
-            </article>
-            <article>
-              <b>03</b>
-              <h3>Clear expectations</h3>
-              <p>
-                Honest feedback, transparent pricing, and straightforward communication throughout
-                the job.
-              </p>
-            </article>
-          </div>
+          <p class="eyebrow"><span></span> CUSTOMER REVIEWS</p>
+          <div class="review-grid" id="public-reviews"></div>
         </div>
       </section>
       <section class="cta-section">
         <div class="container cta-inner">
           <div>
-            <p class="eyebrow eyebrow--light"><span></span> LET'S GET ACQUAINTED</p>
-            <h2>Have a question<br />or a project?</h2>
-            <p>I'd be glad to hear from you.</p>
+            <p class="eyebrow eyebrow--light"><span></span> YOUR PROJECT COULD BE NEXT</p>
+            <h2>Let's make it<br />a good experience.</h2>
+            <p>Tell me what you need a hand with.</p>
           </div>
           <a class="button button--accent button--large" href="contact.html"
-            >Get in touch <span>↗</span></a
-          ><span class="cta-spark">✳</span>
+            >Get in touch <span aria-hidden="true">↗</span></a
+          ><span class="cta-spark" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path d="M50 4v92M4 50h92M17.5 17.5l65 65m0-65-65 65" /></svg></span>
         </div>
       </section>
     </main>
@@ -155,12 +129,12 @@
         <div class="footer-contact">
           <strong>Let's connect</strong><a href="tel:+16192183137">(619) 218-3137</a
           ><a href="mailto:peterprohandyman@gmail.com">peterprohandyman@gmail.com</a
-          ><span>Serving North County and coastal San Diego</span>
+          ><span>Serving the local community</span>
         </div>
       </div>
       <div class="container footer-bottom">
         <span>© <span data-year></span> Good Hands Home &amp; Repair Co.</span
-        ><span>Made with care. ✳</span>
+        ><span>Made with care. <span aria-hidden="true">✳</span></span>
       </div>
         <p class="footer-disclosure">
           Fast, reliable help for repairs, renovations &amp; punch lists under $1,000.<br />

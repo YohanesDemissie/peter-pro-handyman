@@ -42,12 +42,6 @@ service cloud.firestore {
         && data.createdAt is timestamp && data.updatedAt is timestamp;
     }
 
-    match /about/{itemId} {
-      allow read: if true;
-      allow create, update: if isPeter() && validPageContent();
-      allow delete: if isPeter();
-    }
-
     match /services/{itemId} {
       allow read: if true;
       allow create, update: if isPeter() && validPageContent();
@@ -58,16 +52,6 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if isPeter() && validReview();
       allow delete: if isPeter();
-    }
-
-    match /settings/publicContent {
-      allow read: if true;
-      allow create, update: if isPeter()
-        && request.resource.data.keys().hasOnly(['initialized', 'updatedAt'])
-        && request.resource.data.keys().hasAll(['initialized', 'updatedAt'])
-        && request.resource.data.initialized == true
-        && request.resource.data.updatedAt is timestamp;
-      allow delete: if false;
     }
 
     match /settings/seed-v1 {

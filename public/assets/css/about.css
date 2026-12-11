@@ -1,0 +1,72 @@
+/* About page styles. */
+
+.values-section h2 {
+  margin: 0 0 22px;
+  color: var(--forest);
+  font-family: var(--font-heading);
+  font-size: clamp(37px, 4.2vw, 55px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.16;
+}
+
+.values-section h2 em {
+  color: var(--marigold);
+}
+
+.values-section {
+  padding: 95px 0;
+  background: var(--forest);
+  color: var(--linen);
+}
+
+.values-section h2 {
+  color: var(--linen);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.value-grid article {
+  padding-top: 20px;
+  border-top: 1px solid rgba(245,240,230,.25);
+}
+
+.value-grid b {
+  color: var(--marigold);
+  font-size: 12px;
+  letter-spacing: .15em;
+}
+
+.value-grid h3 {
+  margin: 14px 0 8px;
+  color: var(--linen);
+  font-family: var(--font-heading);
+  font-size: 23px;
+}
+
+.value-grid p {
+  max-width: 280px;
+  margin: 0;
+  color: rgba(245,240,230,.68);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .values-section {
+    padding: 75px 0;
+  }
+
+  .value-grid {
+    gap: 25px;
+  }
+}
