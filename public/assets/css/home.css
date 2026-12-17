@@ -282,6 +282,10 @@
     font-size: 17px;
   }
 
+  .image-stamp i {
+    display: none;
+  }
+
   .feature-band {
     grid-template-columns: 1fr;
   }
