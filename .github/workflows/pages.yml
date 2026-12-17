@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - code-optimization
   workflow_dispatch:
 
 permissions:
