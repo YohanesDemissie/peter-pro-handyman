@@ -1,6 +1,6 @@
 import {
-  FIREBASE_CONFIGURED, db, storage, collection, doc, getDoc, getDocs, getDownloadURL, ref
-} from "./firebase-client.js";
+  FIREBASE_CONFIGURED, db, storage, collection, getDocs, getDownloadURL, ref
+} from "./firebase-core.js";
 
 function make(tag, className, text) {
   const element = document.createElement(tag);
@@ -55,8 +55,11 @@ async function renderServices() {
         card.append(media);
       } catch { /* Keep the text visible if an uploaded image is unavailable. */ }
     }
-    card.append(make("span", "service-card__number", String(index + 1).padStart(2, "0")));
-    card.append(make("span", "service-card__icon", serviceIcons[index % serviceIcons.length]));
+    const number = make("span", "service-card__number", String(index + 1).padStart(2, "0"));
+    number.setAttribute("aria-hidden", "true");
+    const icon = make("span", "service-card__icon", serviceIcons[index % serviceIcons.length]);
+    icon.setAttribute("aria-hidden", "true");
+    card.append(number, icon);
     card.append(make("h3", "", record.title));
     card.append(make("p", "", record.description));
     addBullets(card, record.bullets);
@@ -76,6 +79,7 @@ async function renderReviews() {
   for (const record of records) {
     const card = make("article", "review-card");
     const stars = make("span", "review-stars", "★".repeat(record.rating || 0));
+    stars.setAttribute("role", "img");
     stars.setAttribute("aria-label", `${record.rating || 0} out of 5 stars`);
     card.append(stars, make("blockquote", "", `“${record.quote}”`));
     const byline = [record.reviewer, record.project].filter(Boolean).join(" · ");
@@ -89,11 +93,10 @@ async function renderReviews() {
 async function start() {
   if (!FIREBASE_CONFIGURED) return;
   try {
-    const contentState = await getDoc(doc(db, "settings", "publicContent"));
-    if (contentState.exists() && contentState.data().initialized === true) {
-      await renderServices();
-    }
-    await renderReviews();
+    const tasks = [];
+    if (document.querySelector("#service-list")) tasks.push(renderServices());
+    if (document.querySelector("#public-reviews")) tasks.push(renderReviews());
+    await Promise.all(tasks);
   } catch (error) {
     // Keep the original static page content visible if Firebase is not configured yet.
     console.warn("Site content could not be loaded from Firebase.", error);

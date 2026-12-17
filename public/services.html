@@ -15,6 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/services.css" />
     <script src="assets/js/main.js" defer></script>
     <script type="module" src="assets/js/content.js?v=3"></script>
   </head>
@@ -44,10 +45,10 @@
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
           <a href="index.html">Home</a><a href="about.html">About</a
-          ><a class="is-active" href="services.html">Services</a><a href="reviews.html">Reviews</a
+          ><a class="is-active" aria-current="page" href="services.html">Services</a><a href="reviews.html">Reviews</a
           ><a href="contact.html">Contact</a
           ><a class="button button--small button--nav" href="contact.html"
-            >Request a service <span>↗</span></a
+            >Request a service <span aria-hidden="true">↗</span></a
           >
         </nav>
       </div>
@@ -69,7 +70,7 @@
           <h2 class="visually-hidden" id="services-list-heading">Services I provide</h2>
           <div id="service-list" class="service-grid service-grid--page">
             <article class="service-card">
-              <span class="service-card__number">01</span><span class="service-card__icon">⌂</span>
+              <span class="service-card__number" aria-hidden="true">01</span><span class="service-card__icon" aria-hidden="true">⌂</span>
               <h3>Remodeling &amp; carpentry</h3>
               <p>Interior and exterior finish work, repairs, and custom details.</p>
               <ul>
@@ -80,7 +81,7 @@
               </ul>
             </article>
             <article class="service-card service-card--featured">
-              <span class="service-card__number">02</span><span class="service-card__icon">✳</span>
+              <span class="service-card__number" aria-hidden="true">02</span><span class="service-card__icon" aria-hidden="true">✳</span>
               <h3>Electrical &amp; panels</h3>
               <p>Residential electrical troubleshooting, upgrades, and installations.</p>
               <ul>
@@ -94,7 +95,7 @@
               </ul>
             </article>
             <article class="service-card">
-              <span class="service-card__number">03</span><span class="service-card__icon">⚒</span>
+              <span class="service-card__number" aria-hidden="true">03</span><span class="service-card__icon" aria-hidden="true">⚒</span>
               <h3>Home repairs &amp; upkeep</h3>
               <p>Practical maintenance and multi-item to-do lists handled efficiently.</p>
               <ul>
@@ -106,7 +107,7 @@
               </ul>
             </article>
             <article class="service-card">
-              <span class="service-card__number">04</span><span class="service-card__icon">⌂</span>
+              <span class="service-card__number" aria-hidden="true">04</span><span class="service-card__icon" aria-hidden="true">⌂</span>
               <h3>Exterior improvements</h3>
               <p>
                 Small exterior repairs and finish work that help protect your home from weather and
@@ -120,7 +121,7 @@
               </ul>
             </article>
             <article class="service-card service-card--featured">
-              <span class="service-card__number">05</span><span class="service-card__icon">＋</span>
+              <span class="service-card__number" aria-hidden="true">05</span><span class="service-card__icon" aria-hidden="true">＋</span>
               <h3>Custom installations</h3>
               <p>
                 Careful planning and execution for installations that call for a little more
@@ -134,7 +135,7 @@
               </ul>
             </article>
             <article class="service-card">
-              <span class="service-card__number">06</span><span class="service-card__icon">↗</span>
+              <span class="service-card__number" aria-hidden="true">06</span><span class="service-card__icon" aria-hidden="true">↗</span>
               <h3>Project planning &amp; coordination</h3>
               <p>
                 Support for renovation scopes, maintenance plans, and projects that need trusted
@@ -162,8 +163,8 @@
             <p>I'll talk it through with you and help find the right next step.</p>
           </div>
           <a class="button button--accent button--large" href="contact.html"
-            >Ask me about your project <span>↗</span></a
-          ><span class="cta-spark">✳</span>
+            >Ask me about your project <span aria-hidden="true">↗</span></a
+          ><span class="cta-spark" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path d="M50 4v92M4 50h92M17.5 17.5l65 65m0-65-65 65" /></svg></span>
         </div>
       </section>
     </main>
@@ -195,7 +196,7 @@
       </div>
       <div class="container footer-bottom">
         <span>© <span data-year></span> Good Hands Home &amp; Repair Co.</span
-        ><span>Made with care. ✳</span>
+        ><span>Made with care. <span aria-hidden="true">✳</span></span>
       </div>
         <p class="footer-disclosure">
           Fast, reliable help for repairs, renovations &amp; punch lists under $1,000.<br />

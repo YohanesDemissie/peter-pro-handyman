@@ -67,7 +67,6 @@ async function seedInitialContent() {
     });
   }
   batch.set(seedRef, { completedAt: now });
-  batch.set(doc(db, "settings", "publicContent"), { initialized: true, updatedAt: now });
   await batch.commit();
 }
 
@@ -96,7 +95,14 @@ async function renderRecord(type, id, data) {
 
   if (type === "reviews") {
     copy.append(textElement("h4", "", data.reviewer));
-    copy.append(textElement("p", "content-item__meta", `${"★".repeat(data.rating || 0)}${data.project ? ` · ${data.project}` : ""}`));
+    const meta = document.createElement("p");
+    meta.className = "content-item__meta";
+    const stars = textElement("span", "", "★".repeat(data.rating || 0));
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", `${data.rating || 0} out of 5 stars`);
+    meta.append(stars);
+    if (data.project) meta.append(document.createTextNode(` · ${data.project}`));
+    copy.append(meta);
     copy.append(textElement("p", "", data.quote));
   } else {
     copy.append(textElement("h4", "", data.title));

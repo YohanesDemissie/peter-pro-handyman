@@ -3,15 +3,15 @@
 ## Project overview
 
 - Good Hands is a five-page public website for Peter Pro Handyman, plus a private Firebase content editor at `/signin`. The admin editor at `/signin` manages reviews and services; About content is static HTML; only Services and Reviews are managed through Firestore.
-- Pages: `index.html` (Home), `about.html`, `reviews.html`, `services.html`, and `contact.html`.
+- Public pages are in `public/`: `index.html` (Home), `about.html`, `reviews.html`, `services.html`, `contact.html`, and the private `admin.html` editor.
 - The site uses vanilla HTML, CSS, and JavaScript. Firebase modular SDK modules load from Google’s CDN; keep the project free of build tooling and added packages unless requested.
-- Shared styles live in `assets/css/style.css`; shared behavior lives in `assets/js/main.js`. Firebase setup is in `assets/js/firebase-config.js`, `assets/js/firebase-client.js`, and `assets/js/content.js`. Owner-supplied site photos are stored in `assets/images/`; fonts load from Google Fonts.
+- Shared styles live in `public/assets/css/style.css`; page-specific styles live in `home.css`, `about.css`, `services.css`, `reviews.css`, `contact.css`, and `admin.css` in the same directory. Shared behavior lives in `public/assets/js/main.js`. Firebase setup is in `public/assets/js/firebase-config.js`, `public/assets/js/firebase-core.js`, `public/assets/js/firebase-client.js`, and `public/assets/js/content.js`. Owner-supplied site photos are stored in `public/assets/images/`; fonts load from Google Fonts.
 
 ## Design direction
 
 Preserve the existing **Modern Independent Craftsman** identity: warm, welcoming, premium but approachable, with a forest-green and linen foundation, clay accents, heritage-inspired serif headings, and uncluttered layouts. Keep the existing visual language and heading hierarchy unless a focused, clearly justified improvement calls for a change. Avoid generic blue palettes, gratuitous gradients, and cookie-cutter layouts. Favor natural imagery, strong hierarchy, generous whitespace, and responsive, accessible execution.
 
-### Existing CSS tokens (`:root` in `assets/css/style.css`)
+### Existing CSS tokens (`:root` in `public/assets/css/style.css`)
 
 | Token | Value | Current role |
 | --- | --- | --- |
@@ -50,8 +50,8 @@ The stylesheet does not define a spacing scale. Current layout uses direct value
 
 ## Existing project notes
 
-- `README.md` documents the five pages, placeholder business information, the illustrative services list, the unconnected email-based contact form, and externally hosted fonts/images.
+- `README.md` documents the public site structure, Firebase editor, local development workflow, and contact behavior. Service and business details are owner-supplied.
 - The site shows a Taskrabbit track record of 150+ completed jobs and 60+ five-star reviews, with a direct profile link. Do not invent or reproduce customer review quotes. The home page also links to this profile.
-- Contact email is `peterprohandyman@gmail.com`; the contact form opens a `mailto:` to that address rather than submitting to a service. The displayed phone number is `(619) 218-3137`. Firebase client config is populated from the root `.env`. Firestore rules have been deployed; deploy `storage.rules` after the Storage bucket is created and before enabling photo uploads.
+- Contact email is `peterprohandyman@gmail.com`; the contact form opens a `mailto:` to that address rather than submitting to a service. The displayed phone number is `(619) 218-3137`. Firebase browser configuration is in `public/assets/js/firebase-config.js`; the root `.env` is for local project values and must stay outside `public/`. Firestore and Storage rules are maintained at the repository root.
 - Service examples require owner review for actual capabilities, licensing, insurance, and service area.
 - `firebase.json` maps `/signin` to `admin.html`. The admin page uses verified email/password sign-in and exposes Edit Services and Edit Reviews links only to the owner email; Firestore and Storage rules must remain the authority for write access. Cloud Storage requires the Firebase Blaze pay-as-you-go plan.
